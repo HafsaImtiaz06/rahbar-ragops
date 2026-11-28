@@ -1,0 +1,330 @@
+﻿id,question,answer,evidence,human_label,notes
+g06,Under what conditions can a student withdraw from a course?,"The student can withdraw from a course in the first semester unless necessitated by unavoidable circumstances, and in the summer semester. The deadline to withdraw from a course is the last day of the makeup week of every semester.","the course. Must withdraw from both.
+
+4.7 If a student fails in Theory but passes the Lab, both theory and
+lab must be repeated.
+
+4.8 If a student passes Theory but fails in Lab, only Lab needs to be
+repeated. In this case if a student also registers for Theory,
+s/he may withdraw from Theory later and continue with the
+lab.
+
+4.9 If a student, who has passed both Theory and Lab, wishes to
+improve grade in the course, s/he must register for both
+Theory and Lab. Rule 4.6 will apply.
+Registration of Final Year Project (FYP)
+
+semester.
+
+4.21 Students cannot drop a course in the summer semester.
+Withdrawal from a Course
+
+4.22 Fee is not refunded for a withdrawn course.
+
+first semester unless necessitated by unavoidable
+circumstances. Such a request must be approved by the
+Director of the campus.
+
+Freezing of Semester 4.25 The deadline to withdraw from a course is the last day of the
+makeup week of every semester.
+
+semesters.
+semester.
+d) The replacing course was passed at least one semester after
+
+4.21 Students cannot drop a course in the summer semester.
+the course to be replaced was taken.
+Withdrawal from a Course
+
+4.28 A core course cannot be replaced by any other course.
+
+4.22 Fee is not refunded for a withdrawn course.
+
+first semester unless necessitated by unavoidable
+circumstances. Such a request must be approved by the
+Director of the campus.
+Undergraduate Academic Rules and Regulations 2026 17",unfaithful,Evidence says courses cannot be dropped in summer.
+g11,What minimum CGPA is required to avoid academic warning under Rule 5.4?,2.00,"nature of course will be made with the approval of Dean of the
+Faculty.
+Academic Warning/Probation
+
+for all undergraduate programs.
+
+nature of course will be made with the approval of Dean of the 5.11 If a student repeats a failed course, the new grade will be used
+Faculty. for CGPA calculation, but if a student takes a new course in
+lieu of the course in which s/he failed, both the grades will be
+Academic Warning/Probation used for CGPA calculation.
+
+5.4 Minimum CGPA required to avoid academic warning is 2.00 Late conduct of Examination/ Missed Examination
+for all undergraduate programs.
+
+5.12 A student is expected to take mid and final examination as per
+
+5.5 If at the end of a semester (including summer semester) CGPA the announced schedule by the department. For more details,
+drops below 2.00, warning is issued, and warning count is please see Policy on Retake Examinations (Section 9).
+incremented by one.",faithful,Evidence confirms minimum CGPA of 2.00.
+g12,What is the late-payment fine rate in the 2026 fee information?,Re 1 per day for every thousand rupees,"| FAST-NUCES Fee Information | |
+| --- | --- |
+| A.
+
+Fee Categories: 5.
+
+Miscellaneous Fees Description Fee 1.
+
+Admission Fee Admission Fee of Rs.
+
+30,000 is Additional Transcript Fee Rs.
+
+300 payable once at the time of Camps Transfer Fee Rs.
+
+5,000 admission.
+
+If a graduate of this Temporary Campus Transfer Fee Rs.
+
+2,000 University is admitted to a higher degree program, then admission Degree Correction Fee Rs.
+
+2,000 fee is not payable again.
+
+Semester Freeze Fee Rs.
+
+2,000 (within two weeks of start of classes) 2.
+
+Security Deposit Late Registration Fee/Freeze Fee/Course Withdrawal Rs.
+
+5,000 A refundable security deposit of (After second week of start of classes) Rs 20,000 is also payable at the time of admission.
+
+Retake Sessional Exam Fee Rs.
+
+2,000 (Per Course) 3.
+
+Tuition Fee Retake Final Exam Fee Rs.
+
+2,000 Tuition Fee is payable in full (Per Course/Lab) before the start of each semester.
+
+Annual revision will be applicable Paper Rechecking Fee Rs.
+
+500 as per University Internal Rules.
+
+(Per Course/Lab) For the academic year 2026-27 the Issuance of Certificate/Letter Fee Rs.
+
+300 tuition fee per credit hour Applicant Admission Fee Rs.
+
+3,000 applicable to all batches is as follows: These fees are non-refundable.
+
+B.
+
+Fee Refund Policy Master and PhD Degree Programs Tuition fee for all Campuses and 1.
+
+Admission Fee is non-refundable.
+
+Programs is Rs.
+
+12,000 per credit 2.
+
+Security deposit is refundable at the time of completion of degree or hour. closing of admission.
+
+3.
+
+Application for a refund of Fee can be made by completing the Bachelor's Degree Programs appropriate form and submitting the proof of payment.
+
+The refund will be Tuition fee for all Campuses and paid to the student or his/her Parents/guardians/ sponsoring body.
+
+Programs is Rs.
+
+12,000 per credit 4.
+
+Tuition Fee and Student Activities Fund is refunded in accordance with hour. the guidelines of Higher Education Commission (HEC).
+
+5.
+
+The refund amount of Tuition Fee is subject to the following schedule: 4.
+
+Students Activities Fund Timeline Percentage of Fee To support co-curricular and th 100% fee refund Upto 10 day of commencement of classes extra-curricular activities, all registered students contribute Upto 15 th day of commencement of classes 80% fee refund Rs.
+
+2,500 per semester towards th 60% fee refund Upto 20 day of commencement of classes Students Activities Fund. th 50 % fee refund Upto 30 day of commencement of classes st No Refund 31 day onwards of commencement",unfaithful,Cited evidence does not support the fine-rate answer.
+g20,Under what conditions can a late examination be held?,"A late examination can be held if possible, but not later than one week before the start of the next regular semester.","possible, but not later than one week before the start of the
+next regular semester. The grade in the course should be
+finalized before the start of next semester. Complete
+Transparency in Evaluation
+
+possible, but not later than one week before the start of the a) Committee should recount marks awarded by the
+next regular semester. The grade in the course should be concerned instructor.
+finalized before the start of next semester. Complete
+b) Unmarked question or part should be sent to the
+Transparency in Evaluation
+instructor for checking/marking.",faithful,Evidence supports the stated late-exam deadline.
+g21,Who qualifies for the dean's honour list?,Students with an SGPA of 3.50 to 3.99 and students with a CGPA of 3.75 to 3.89 and students with a CGPA of 3.60 to 3.74 qualify for the Dean's Honour List.,"students of the University.
+These medals will be awarded to position holders of each degree
+program upon graduation at each campus. To qualify for the medal,
+minimum CGPA required is 3.00 for undergraduate programs:
+a) Agha Hasan Abedi Gold Medal awarded for First
+position
+b) Mahboob ul Haq Silver Medal awarded for Second
+position
+c) Akhlaque Hussain Bronze Medal awarded for Third
+position
+
+students of the University. 7.5 Only those students are included in this list who have
+completed the semester with regular course load prescribed
+These medals will be awarded to position holders of each degree
+in the study plan.
+program upon graduation at each campus. To qualify for the medal,
+minimum CGPA required is 3.00 for undergraduate programs: Dean's List of Honors
+a) Agha Hasan Abedi Gold Medal awarded for First
+
+7.6 Students with an SGPA of 3.50 to 3.99 would be included in The
+position
+Dean's List of Honors which shall be maintained in each
+campus at a prominent place to give recognition to their
+b) Mahboob ul Haq Silver Medal awarded for Second
+distinguished performance.
+position
+
+distinguishing remarks on their degrees:
+completed the semester with regular course load prescribed
+in the study plan.
+a) CGPA of 3.90 or more Suma cum laude
+Top three position holders in bachelor’s degree programs
+b) CGPA from 3.75 to 3.89 Magna cum laude
+c) CGPA from 3.60 to 3.74 Cum laude 7.9 The University awards medal and a certificate to those
+students of BBA & BS programs who are among the top three
+Rector’s List of Honors in their department at the end of each regular semester.
+
+7.3 Students earning an SGPA of 4.00 with at least 30 credit hours 7.10 Eligibility for the medals and certificate is as follows:
+shall be included in a prestigious list called Rector’s List of
+Undergraduate Academic Rules and Regulations 2026 25
+
+a) Student must have passed the standard courses (core
+and elective), labs and final year projects of the
+degree offered by the department in a semester to a
+batch with a specified number of total credit hours
+b) Student must not have failed, repeated or withdrawn
+from a course in that semester.
+Only those students are included in this list who have completed the
+semester with regular course load prescribed in the study plan
+c) Position is determined by the GPA earned in that
+semester.
+d) Student must have earned GPA of 3.00 or higher in that
+semester.",unfaithful,Confuses Dean's List with CGPA honours classifications.
+s01,What minimum CGPA is required to graduate under the 2026 undergraduate rules?,2.00,"required for graduation.
+
+Attendance Requirements 2. Grading and GPA Calculations
+
+required for graduation.
+U ndergraduate Academic Rules and Regulations 2026 5
+
+| Grade | Interpretation |
+| --- | --- |
+| A+ | Outstanding |
+| A, A- | Excellent |
+| B+, B, B- | Good |
+| C+, C | Adequate |
+| C-, D+, D | Pass, the student may repeat the course |
+| F | Fail |
+| FA | Fail due to shortage of attendance |
+| I | Incomplete |
+| W | Withdrawn |
+| S | Satisfactory |
+| U | Unsatisfactory |
+
+Grade Points
+
+2.3 The points for each letter grade are given as follows:
+GPA Calculation
+
+2.4 SGPA is calculated as follows:
+SGPA = (P1*C1 + P2*C2 + P3*C3 + P4*C4)/C
+
+2.5 Where P1, P2, P3 and P4 are the grade points earned in
+courses, while C1, C2, C3, C4 are the credit hours of respective
+course studied in the semester and C is the number of total
+credits attempted in the semester, that is, C= C1+C2+C3+C4.",unfaithful,Cited evidence does not show the graduation CGPA requirement.
+s04,What is the course code for Programming Fundamentals?,CS1002,"| FAST-NUCES BS Programs in Computing Tentative Study Plan-Bachelor of Science (Computer Science) | |
+| Code Title Cr.Hrs Prereq * Internship can be registered in any Semester-I semester after third and including SS1019 Understanding of Sirat-Un-Nabi PBUH NC the eighth semester.
+
+The Internship MT1003 Calculus and Analytical Geometry 3 0 credit hours and grade shall be used Introduction To Information and Communication CL1000 Technology 0 1 in the calculation of the CGPA of the CS1002 Programming Fundamentals 3 1 completed degree.
+
+It will not be used SS1012 Functional English 2 1 in the determination of semester SS1013 Ideology and Constitution of Pakistan 2 0 CGPA and merit position.
+
+SS1007 Islamic Studies/Ethics 2 0 Total 12 3 Eligibility for FYP-1: 103 CH Semester-II SS1015 Pakistan Studies 2 0 Domain Cr.
+
+Hrs MTxxxx Qualitative Reasoning I 3 0 General Education 34 NSxxxx Natural Science Elective 3 0 Computing Core 54 CS1004 Object Oriented Programming 3 1 CS1002 SS1014 Expository Writing 2 1 Specialization Electives 24 SS1021 Understanding of Holy Quran I 1 0 Professional Certification 03 SS1022 Understanding of Holy Quran II 1 0 Interdisciplinary Courses 12 Total 15 2 Computing Internship 01 Semester - III FYP 06 MTxxxx Qualitative Reasoning II 3 0 Total 134 EE1005 Digital Logic Design 3 1 CS2001 Data Structure 3 1 CS1004 MG4011 Entrepreneurship 3 0 AHX21 Arts and Humanities Elective-I 2 0 SSX31 SS Elective I 3 0 Total 17 2 Semester - IV MT 1004 Linear Algebra 3 0 EE2003 Computer Organization and Assembly Language 3 1 EE1005 CS2006 Operating Systems 3 1 CS2001 CS3004 Software Design and Analysis 3 0 CS1004 CS3005 Theory of Automata 3 0 SS2043 Civics and Community Engagement 2 0 Total 17 2 Semester -V CSX01 CS Elective I 3 0 CS3001 Computer Networks 3 1 CS2001 CS2009 Design and Analysis of Algorithms 3 0 CS2001 IDSxxxx Inter-Disciplinary Elective-I 3 0 AI2002 Artificial Intelligence 3 1 Total 15 2 Semester - VI CSX02 CS Elective II 3 0 CSX03 CS Elective III 3 0 CS2005 Database Systems 3 1 CS2001 CS3009 Software Engineering 3 0 CS3004 CS3002 Information Security 3 0 Total 15 1 Semester - VII CSX04 CS Elective IV 3 0 CSX05 CS Elective V 3 0 IDSxxxx Inter-Disciplinary Elective-II 3 0 CS4091 Final Year Project-I 0 3 CS4075 Cloud Computing 3 0 Total 12 3 Semester - VIII CSX06 CS Elective VI 3 0 CSX07 CS Elective VII 3 0 CSX08 CS Elective VIII 3 0 CS4092 Final Year Project-II 0 3 CS4091 CSxxxx Professional Certification 3 0 Total 12 3 CS2019 Computing Inte",faithful,Evidence confirms CS1002 Programming Fundamentals.
+s05,What is the fee per credit hour stated in the 2026 fee information?,"Rs. 12,000","| FAST-NUCES Fee Information | |
+| --- | --- |
+| A.
+
+Fee Categories: 5.
+
+Miscellaneous Fees Description Fee 1.
+
+Admission Fee Admission Fee of Rs.
+
+30,000 is Additional Transcript Fee Rs.
+
+300 payable once at the time of Camps Transfer Fee Rs.
+
+5,000 admission.
+
+If a graduate of this Temporary Campus Transfer Fee Rs.
+
+2,000 University is admitted to a higher degree program, then admission Degree Correction Fee Rs.
+
+2,000 fee is not payable again.
+
+Semester Freeze Fee Rs.
+
+2,000 (within two weeks of start of classes) 2.
+
+Security Deposit Late Registration Fee/Freeze Fee/Course Withdrawal Rs.
+
+5,000 A refundable security deposit of (After second week of start of classes) Rs 20,000 is also payable at the time of admission.
+
+Retake Sessional Exam Fee Rs.
+
+2,000 (Per Course) 3.
+
+Tuition Fee Retake Final Exam Fee Rs.
+
+2,000 Tuition Fee is payable in full (Per Course/Lab) before the start of each semester.
+
+Annual revision will be applicable Paper Rechecking Fee Rs.
+
+500 as per University Internal Rules.
+
+(Per Course/Lab) For the academic year 2026-27 the Issuance of Certificate/Letter Fee Rs.
+
+300 tuition fee per credit hour Applicant Admission Fee Rs.
+
+3,000 applicable to all batches is as follows: These fees are non-refundable.
+
+B.
+
+Fee Refund Policy Master and PhD Degree Programs Tuition fee for all Campuses and 1.
+
+Admission Fee is non-refundable.
+
+Programs is Rs.
+
+12,000 per credit 2.
+
+Security deposit is refundable at the time of completion of degree or hour. closing of admission.
+
+3.
+
+Application for a refund of Fee can be made by completing the Bachelor's Degree Programs appropriate form and submitting the proof of payment.
+
+The refund will be Tuition fee for all Campuses and paid to the student or his/her Parents/guardians/ sponsoring body.
+
+Programs is Rs.
+
+12,000 per credit 4.
+
+Tuition Fee and Student Activities Fund is refunded in accordance with hour. the guidelines of Higher Education Commission (HEC).
+
+5.
+
+The refund amount of Tuition Fee is subject to the following schedule: 4.
+
+Students Activities Fund Timeline Percentage of Fee To support co-curricular and th 100% fee refund Upto 10 day of commencement of classes extra-curricular activities, all registered students contribute Upto 15 th day of commencement of classes 80% fee refund Rs.
+
+2,500 per semester towards th 60% fee refund Upto 20 day of commencement of classes Students Activities Fund. th 50 % fee refund Upto 30 day of commencement of classes st No Refund 31 day onwards of commencement",faithful,"Evidence confirms Rs. 12,000 per credit hour."

@@ -1,0 +1,11 @@
+{
+  "n": 8,
+  "raw_agreement": 0.75,
+  "cohens_kappa": 0.5,
+  "status": "complete",
+  "disagreements": [
+    "g11",
+    "s05"
+  ],
+  "judge": "ollama:llama3.2:3b"
+}
