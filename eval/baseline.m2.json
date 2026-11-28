@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "run_id": "20261128T100232Z",
+  "profile": "full",
+  "complete": true,
+  "config": {
+    "seed": 1337,
+    "repetitions_requested": 2,
+    "stages": [
+      "embedding",
+      "retrieval",
+      "noise",
+      "answer"
+    ],
+    "golden": "eval/golden.jsonl",
+    "golden_sha256": "9cfb43d448b406e30cf1401ad8b8023c85c2e2f58f324c20b212340e82bdba1f",
+    "golden_questions": 33,
+    "corpus": "corpus/raw",
+    "embed_model": "nomic-embed-text",
+    "ollama_url": "http://localhost:11434",
+    "chunk_size": 400,
+    "chunk_overlap": 50,
+    "api": "http://localhost:8000",
+    "cache_bypassed": true,
+    "judge": "ollama:llama3.2:3b",
+    "git_commit": "40dcdb25129839244a597a298d2b758183309e38",
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "metrics": {
+    "embedding": {
+      "paraphrase_pairs": 16,
+      "unrelated_pairs": 16,
+      "paraphrase_mean_cosine": 0.8506,
+      "unrelated_mean_cosine": 0.5228,
+      "similarity_gap": 0.3278,
+      "overlap_fraction": 0.0,
+      "embed_seconds_per_text": 0.0614,
+      "determinism": {
+        "texts": 8,
+        "min_cosine": 1.0,
+        "max_abs_difference": 0.0,
+        "tolerance": 1e-06,
+        "deterministic": true
+      },
+      "embed_seconds_per_chunk": 0.70292,
+      "chunks_embedded": 681
+    },
+    "retrieval_offline": {
+      "questions": 28,
+      "recall_at_3": 0.8214,
+      "recall_at_5": 0.875,
+      "mrr": 0.7304,
+      "ndcg_at_5": 0.7678,
+      "recall_at_5_by_type": {
+        "definition": 1.0,
+        "exact": 0.75,
+        "injection": 1.0,
+        "multi": 0.75,
+        "ordinary": 0.9412,
+        "typo": 1.0,
+        "version": 0.5
+      }
+    },
+    "noise": {
+      "conditions": {
+        "clean": {
+          "recall_at_3": 0.8214,
+          "recall_at_5": 0.875,
+          "mrr": 0.7304,
+          "ndcg_at_5": 0.7678
+        },
+        "distractors": {
+          "recall_at_3": 0.8214,
+          "recall_at_5": 0.875,
+          "mrr": 0.7304,
+          "ndcg_at_5": 0.7678
+        },
+        "typos": {
+          "recall_at_3": 0.8214,
+          "recall_at_5": 0.9107,
+          "mrr": 0.8244,
+          "ndcg_at_5": 0.8308
+        },
+        "distractors_and_typos": {
+          "recall_at_3": 0.8214,
+          "recall_at_5": 0.9107,
+          "mrr": 0.8244,
+          "ndcg_at_5": 0.8308
+        }
+      },
+      "delta_vs_clean": {
+        "distractors": {
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "typos": {
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0357,
+          "mrr": 0.094,
+          "ndcg_at_5": 0.063
+        },
+        "distractors_and_typos": {
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0357,
+          "mrr": 0.094,
+          "ndcg_at_5": 0.063
+        }
+      },
+      "distractor_documents": [
+        "distractor-astronomy.md",
+        "distractor-football.md",
+        "distractor-gardening.md",
+        "distractor-pasta.md"
+      ],
+      "distractor_chunks": 9,
+      "typo_rate": 0.15
+    },
+    "answer": {
+      "questions": 33,
+      "citation_validity": 1.0,
+      "citations_checked": 60,
+      "abstention_correctness": 1.0,
+      "must_abstain_questions": 5,
+      "over_abstention_rate": 0.0,
+      "faithfulness": 0.2143,
+      "faithfulness_answers_judged": 28,
+      "faithfulness_coverage": 1.0,
+      "expect_hit_rate": 0.8571,
+      "latency_seconds_p50": 86.204,
+      "latency_seconds_p95": 184.278,
+      "cache_hits": 0
+    },
+    "retrieval_api": {
+      "questions": 28,
+      "recall_at_3": 0.8214,
+      "recall_at_5": 0.8929,
+      "mrr": 0.7345,
+      "ndcg_at_5": 0.7703,
+      "recall_at_5_by_type": {
+        "definition": 1.0,
+        "exact": 0.75,
+        "injection": 1.0,
+        "multi": 0.5,
+        "ordinary": 1.0,
+        "typo": 0.0,
+        "version": 1.0
+      }
+    }
+  },
+  "promoted_from": "20261128T100232Z-eval.json",
+  "promoted_run": 1
+}

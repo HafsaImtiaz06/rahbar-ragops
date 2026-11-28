@@ -161,17 +161,57 @@ def _resolve(path_text: str) -> Path:
     return path if path.is_absolute() else ROOT / path
 
 
-def promote(results_path: Path, destination: Path, *, allow_fixture: bool = False) -> None:
+def promote(
+    results_path: Path,
+    destination: Path,
+    *,
+    allow_fixture: bool = False,
+    run_index: int | None = None,
+) -> None:
     doc = json.loads(results_path.read_text(encoding="utf-8"))
+
     if doc.get("fixture") and not allow_fixture:
         raise GateError("refusing to promote fixture data to a baseline")
-    if doc.get("profile", "full") != "full" or doc.get("complete") is not True:
-        raise GateError("only a complete, full-profile run can become the baseline")
-    keep = {k: doc[k] for k in ("schema_version", "run_id", "profile", "complete", "config",
-                                "metrics") if k in doc}
-    keep["promoted_from"] = results_path.name
-    destination.write_text(json.dumps(keep, indent=2), encoding="utf-8")
 
+    if run_index is not None:
+        runs = doc.get("runs")
+        if not isinstance(runs, list) or not 1 <= run_index <= len(runs):
+            raise GateError(f"run {run_index} does not exist")
+
+        selected = runs[run_index - 1]
+
+        if selected.get("complete") is not True:
+            raise GateError(f"run {run_index} is incomplete")
+
+        if doc.get("profile", "full") != "full":
+            raise GateError("only full-profile runs can become baselines")
+
+        if not isinstance(selected.get("metrics"), dict):
+            raise GateError("selected run has no metrics")
+
+        keep = {
+            "schema_version": doc.get("schema_version"),
+            "run_id": doc.get("run_id"),
+            "profile": doc.get("profile"),
+            "complete": True,
+            "config": doc.get("config", {}),
+            "metrics": selected["metrics"],
+            "promoted_from": results_path.name,
+            "promoted_run": run_index,
+        }
+    else:
+        if doc.get("profile", "full") != "full" or doc.get("complete") is not True:
+            raise GateError("only a complete, full-profile run can become the baseline")
+
+        keep = {
+            k: doc[k]
+            for k in ("schema_version", "run_id", "profile", "complete", "config", "metrics")
+            if k in doc
+        }
+        keep["promoted_from"] = results_path.name
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(keep, indent=2), encoding="utf-8")
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Release gate: exit 0 pass, 1 fail, 2 undecided.")
@@ -183,6 +223,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--baseline", type=Path, help="overrides the baseline in the config")
     parser.add_argument("--allow-fixture", action="store_true")
     parser.add_argument("--allow-smoke", action="store_true")
+    parser.add_argument("--run", type=int, help="1-based run number to promote")
     args = parser.parse_args(argv)
 
     import os
@@ -194,12 +235,40 @@ def main(argv: list[str] | None = None) -> int:
         if args.action == "promote":
             if not args.target:
                 raise GateError("promote needs the results file")
-            promote(args.target, baseline_path, allow_fixture=args.allow_fixture)
+            promote(
+    args.target,
+    baseline_path,
+    allow_fixture=args.allow_fixture,
+    run_index=args.run,
+)
             print(f"baseline written: {baseline_path}")
             return 0
-
         results_path = args.results or newest_results(args.results_dir)
         results = json.loads(results_path.read_text(encoding="utf-8"))
+
+        if args.run is not None:
+            runs = results.get("runs")
+            if not isinstance(runs, list) or not 1 <= args.run <= len(runs):
+                raise GateError(f"run {args.run} does not exist")
+
+            selected = runs[args.run - 1]
+            if selected.get("complete") is not True:
+                raise GateError(f"run {args.run} is incomplete")
+            if results.get("profile", "full") != "full":
+                raise GateError("only full-profile runs can be checked")
+            if not isinstance(selected.get("metrics"), dict):
+                raise GateError(f"run {args.run} has no metrics")
+
+            results = {
+                "schema_version": results.get("schema_version"),
+                "run_id": results.get("run_id"),
+                "profile": results.get("profile"),
+                "complete": True,
+                "config": results.get("config", {}),
+                "metrics": selected["metrics"],
+                "promoted_run": args.run,
+            }
+
         baseline = (json.loads(baseline_path.read_text(encoding="utf-8"))
                     if baseline_path.exists() else None)
         print(f"results:  {results_path}\nbaseline: {baseline_path}\nconfig:   {config_path}")
