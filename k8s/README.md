@@ -65,3 +65,42 @@ scripts/f3_release_demo.sh undo               # kubectl rollout undo, then a new
 
 ## Traces and metrics on the cluster (Part D / F4)
 See `docs/OBSERVABILITY.md`.
+
+## Part A / E / F: data layer on Kubernetes (M1)
+
+Prerequisites: minikube running, Ollama on the host listening on all interfaces
+(`$env:OLLAMA_HOST="0.0.0.0"; ollama serve`), models `nomic-embed-text` and `llama3.2:3b` pulled.
+The NetworkPolicies allow the indexer and API to reach Ollama at the host address
+`192.168.65.254/32` (Docker Desktop); change it in `k8s/base/networkpolicies.yaml` if yours differs.
+
+### Load the corpus and run ingestion with verification (A1, A2)
+
+1. `kubectl apply -f k8s/tools/corpus-loader.yaml`
+2. `kubectl wait --for=condition=Ready pod/corpus-loader -n rahbar --timeout=120s`
+3. `kubectl cp corpus/raw/. rahbar/corpus-loader:/corpus/`
+4. `kubectl delete pod corpus-loader -n rahbar --wait=false`
+5. `kubectl delete job indexer -n rahbar --ignore-not-found`
+6. `kubectl apply -f k8s/base/indexer-job.yaml`
+7. `kubectl logs -f job/indexer -n rahbar`
+
+The Job verifies every document (quality, completeness, recency, uniqueness), moves failures to
+`/ragops/quarantine`, archives superseded versions to `/ragops/archive`, writes a report to
+`/ragops/reports`, and embeds only changed chunks. Running it again on an unchanged corpus embeds 0 chunks.
+
+### Inspect state (A2)
+
+1. `kubectl apply -f k8s/tools/ragops-shell.yaml`
+2. `kubectl exec -n rahbar ragops-shell -- python -m pipeline.inventory`
+3. Restore an archived version: `kubectl exec -n rahbar ragops-shell -- python -m pipeline.versions`
+   (run it with `--help` first to see its arguments)
+
+### Coverage check (E)
+
+`python eval/query_coverage.py` compares the queries in `eval/live_queries.yaml` with the golden questions
+using the settings in `eval/coverage.yaml`; it exits 1 when coverage is below `min_coverage`.
+
+### Storage and settings
+
+- PVC `corpus`: the data lake. PVC `ragops-state`: quarantine, archive and verification reports.
+- ConfigMap `rahbar-config`: `NEAR_DUP_THRESHOLD`, `VERIFY_MIN_CHARS` and the folder paths.
+  Edit it and re-run the Job; no image rebuild is needed.
