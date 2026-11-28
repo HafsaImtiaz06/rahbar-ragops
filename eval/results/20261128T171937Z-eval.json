@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "run_id": "20261128T171937Z",
+  "profile": "full",
+  "complete": false,
+  "incomplete_reasons": [
+    "only these stages were requested: embedding, retrieval, noise",
+    "run 1 stage answer: skipped (stage not requested)"
+  ],
+  "started_at": "2026-11-28T17:19:37+00:00",
+  "finished_at": "2026-11-28T17:29:27+00:00",
+  "config": {
+    "seed": 1337,
+    "repetitions_requested": 1,
+    "stages": [
+      "embedding",
+      "retrieval",
+      "noise"
+    ],
+    "golden": "eval/golden.jsonl",
+    "golden_sha256": "9cfb43d448b406e30cf1401ad8b8023c85c2e2f58f324c20b212340e82bdba1f",
+    "golden_questions": 33,
+    "corpus": "corpus/e3",
+    "embed_model": "nomic-embed-text",
+    "ollama_url": "http://localhost:11434",
+    "chunk_size": 400,
+    "chunk_overlap": 50,
+    "api": "http://localhost:8000",
+    "cache_bypassed": true,
+    "judge": "ollama:llama3.2:3b",
+    "git_commit": "0e8bee08bc04128ccea21ab209fa6a191191febd",
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "metrics": {
+    "embedding": {
+      "paraphrase_pairs": 16,
+      "unrelated_pairs": 16,
+      "paraphrase_mean_cosine": 0.8506,
+      "unrelated_mean_cosine": 0.5228,
+      "similarity_gap": 0.3278,
+      "overlap_fraction": 0.0,
+      "embed_seconds_per_text": 0.10265,
+      "determinism": {
+        "texts": 8,
+        "min_cosine": 1.0,
+        "max_abs_difference": 0.0,
+        "tolerance": 1e-06,
+        "deterministic": true
+      },
+      "embed_seconds_per_chunk": 0.80042,
+      "chunks_embedded": 700
+    },
+    "retrieval_offline": {
+      "questions": 28,
+      "recall_at_3": 0.7321,
+      "recall_at_5": 0.8393,
+      "mrr": 0.5708,
+      "ndcg_at_5": 0.6379,
+      "recall_at_5_by_type": {
+        "definition": 1.0,
+        "exact": 0.75,
+        "injection": 1.0,
+        "multi": 0.75,
+        "ordinary": 0.8824,
+        "typo": 1.0,
+        "version": 0.5
+      }
+    },
+    "noise": {
+      "conditions": {
+        "clean": {
+          "recall_at_3": 0.7321,
+          "recall_at_5": 0.8393,
+          "mrr": 0.5708,
+          "ndcg_at_5": 0.6379
+        },
+        "distractors": {
+          "recall_at_3": 0.7321,
+          "recall_at_5": 0.8393,
+          "mrr": 0.5708,
+          "ndcg_at_5": 0.6379
+        },
+        "typos": {
+          "recall_at_3": 0.7321,
+          "recall_at_5": 0.8393,
+          "mrr": 0.5774,
+          "ndcg_at_5": 0.6298
+        },
+        "distractors_and_typos": {
+          "recall_at_3": 0.7321,
+          "recall_at_5": 0.8393,
+          "mrr": 0.5774,
+          "ndcg_at_5": 0.6298
+        }
+      },
+      "delta_vs_clean": {
+        "distractors": {
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "typos": {
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0066,
+          "ndcg_at_5": -0.0081
+        },
+        "distractors_and_typos": {
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0066,
+          "ndcg_at_5": -0.0081
+        }
+      },
+      "distractor_documents": [
+        "distractor-astronomy.md",
+        "distractor-football.md",
+        "distractor-gardening.md",
+        "distractor-pasta.md"
+      ],
+      "distractor_chunks": 9,
+      "typo_rate": 0.15
+    }
+  },
+  "metrics_note": "numeric metrics are the mean over the repetitions; see 'variation'",
+  "variation": {},
+  "answer_items": [],
+  "runs": [
+    {
+      "index": 1,
+      "complete": false,
+      "stages": {
+        "embedding": {
+          "status": "complete",
+          "metrics": {
+            "paraphrase_pairs": 16,
+            "unrelated_pairs": 16,
+            "paraphrase_mean_cosine": 0.8506,
+            "unrelated_mean_cosine": 0.5228,
+            "similarity_gap": 0.3278,
+            "overlap_fraction": 0.0,
+            "embed_seconds_per_text": 0.10265,
+            "determinism": {
+              "texts": 8,
+              "min_cosine": 1.0,
+              "max_abs_difference": 0.0,
+              "tolerance": 1e-06,
+              "deterministic": true
+            },
+            "embed_seconds_per_chunk": 0.80042,
+            "chunks_embedded": 700
+          }
+        },
+        "retrieval": {
+          "status": "complete",
+          "metrics": {
+            "questions": 28,
+            "recall_at_3": 0.7321,
+            "recall_at_5": 0.8393,
+            "mrr": 0.5708,
+            "ndcg_at_5": 0.6379,
+            "recall_at_5_by_type": {
+              "definition": 1.0,
+              "exact": 0.75,
+              "injection": 1.0,
+              "multi": 0.75,
+              "ordinary": 0.8824,
+              "typo": 1.0,
+              "version": 0.5
+            }
+          }
+        },
+        "noise": {
+          "status": "complete",
+          "metrics": {
+            "conditions": {
+              "clean": {
+                "recall_at_3": 0.7321,
+                "recall_at_5": 0.8393,
+                "mrr": 0.5708,
+                "ndcg_at_5": 0.6379
+              },
+              "distractors": {
+                "recall_at_3": 0.7321,
+                "recall_at_5": 0.8393,
+                "mrr": 0.5708,
+                "ndcg_at_5": 0.6379
+              },
+              "typos": {
+                "recall_at_3": 0.7321,
+                "recall_at_5": 0.8393,
+                "mrr": 0.5774,
+                "ndcg_at_5": 0.6298
+              },
+              "distractors_and_typos": {
+                "recall_at_3": 0.7321,
+                "recall_at_5": 0.8393,
+                "mrr": 0.5774,
+                "ndcg_at_5": 0.6298
+              }
+            },
+            "delta_vs_clean": {
+              "distractors": {
+                "recall_at_3": 0.0,
+                "recall_at_5": 0.0,
+                "mrr": 0.0,
+                "ndcg_at_5": 0.0
+              },
+              "typos": {
+                "recall_at_3": 0.0,
+                "recall_at_5": 0.0,
+                "mrr": 0.0066,
+                "ndcg_at_5": -0.0081
+              },
+              "distractors_and_typos": {
+                "recall_at_3": 0.0,
+                "recall_at_5": 0.0,
+                "mrr": 0.0066,
+                "ndcg_at_5": -0.0081
+              }
+            },
+            "distractor_documents": [
+              "distractor-astronomy.md",
+              "distractor-football.md",
+              "distractor-gardening.md",
+              "distractor-pasta.md"
+            ],
+            "distractor_chunks": 9,
+            "typo_rate": 0.15
+          },
+          "typo_examples": [
+            {
+              "original": "What CGPA puts a student on academic warning?",
+              "typo": "Waht CGPA puts a student on academic warning?"
+            },
+            {
+              "original": "What is the normal course load for undergraduates without academic warning?",
+              "typo": "Waht is the normal course load for undergraduates without academic warning?"
+            },
+            {
+              "original": "What is the procedure to repeat a course to improve a grade?",
+              "typo": "What is the procedure to repeta a course to improve a grade?"
+            }
+          ]
+        },
+        "answer": {
+          "status": "skipped",
+          "metrics": {},
+          "error": "stage not requested"
+        }
+      },
+      "metrics": {
+        "embedding": {
+          "paraphrase_pairs": 16,
+          "unrelated_pairs": 16,
+          "paraphrase_mean_cosine": 0.8506,
+          "unrelated_mean_cosine": 0.5228,
+          "similarity_gap": 0.3278,
+          "overlap_fraction": 0.0,
+          "embed_seconds_per_text": 0.10265,
+          "determinism": {
+            "texts": 8,
+            "min_cosine": 1.0,
+            "max_abs_difference": 0.0,
+            "tolerance": 1e-06,
+            "deterministic": true
+          },
+          "embed_seconds_per_chunk": 0.80042,
+          "chunks_embedded": 700
+        },
+        "retrieval_offline": {
+          "questions": 28,
+          "recall_at_3": 0.7321,
+          "recall_at_5": 0.8393,
+          "mrr": 0.5708,
+          "ndcg_at_5": 0.6379,
+          "recall_at_5_by_type": {
+            "definition": 1.0,
+            "exact": 0.75,
+            "injection": 1.0,
+            "multi": 0.75,
+            "ordinary": 0.8824,
+            "typo": 1.0,
+            "version": 0.5
+          }
+        },
+        "noise": {
+          "conditions": {
+            "clean": {
+              "recall_at_3": 0.7321,
+              "recall_at_5": 0.8393,
+              "mrr": 0.5708,
+              "ndcg_at_5": 0.6379
+            },
+            "distractors": {
+              "recall_at_3": 0.7321,
+              "recall_at_5": 0.8393,
+              "mrr": 0.5708,
+              "ndcg_at_5": 0.6379
+            },
+            "typos": {
+              "recall_at_3": 0.7321,
+              "recall_at_5": 0.8393,
+              "mrr": 0.5774,
+              "ndcg_at_5": 0.6298
+            },
+            "distractors_and_typos": {
+              "recall_at_3": 0.7321,
+              "recall_at_5": 0.8393,
+              "mrr": 0.5774,
+              "ndcg_at_5": 0.6298
+            }
+          },
+          "delta_vs_clean": {
+            "distractors": {
+              "recall_at_3": 0.0,
+              "recall_at_5": 0.0,
+              "mrr": 0.0,
+              "ndcg_at_5": 0.0
+            },
+            "typos": {
+              "recall_at_3": 0.0,
+              "recall_at_5": 0.0,
+              "mrr": 0.0066,
+              "ndcg_at_5": -0.0081
+            },
+            "distractors_and_typos": {
+              "recall_at_3": 0.0,
+              "recall_at_5": 0.0,
+              "mrr": 0.0066,
+              "ndcg_at_5": -0.0081
+            }
+          },
+          "distractor_documents": [
+            "distractor-astronomy.md",
+            "distractor-football.md",
+            "distractor-gardening.md",
+            "distractor-pasta.md"
+          ],
+          "distractor_chunks": 9,
+          "typo_rate": 0.15
+        }
+      }
+    }
+  ],
+  "manual_review": {
+    "golden_needing_review": 12,
+    "faithfulness_agreement": "pending: run eval/judge.py export, label, then agree"
+  }
+}
