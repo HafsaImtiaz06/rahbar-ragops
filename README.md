@@ -105,10 +105,10 @@ Full commands, field tables and F5 steps: [`docs/OBSERVABILITY.md`](docs/OBSERVA
 # D1/D2: ask with a known trace id, then print the exact context and prompt that produced the answer
 kubectl -n rahbar port-forward svc/api 18000:8000 &
 curl -s -X POST localhost:18000/api/ask -H 'Content-Type: application/json' -H 'X-Request-ID: demo-1' -d '{"question": "What CGPA puts a student on academic warning?"}'
-kubectl -n rahbar logs -l app=api --tail=500 --max-log-requests=20 --prefix=false | python scripts/trace_tool.py demo-1 --source -
+kubectl -n rahbar logs -l app=api --tail=500 --max-log-requests=20 --prefix=false | python3 scripts/trace_tool.py demo-1 --source -
 # D3/F4: copy the trace files off the volume, summarise them, read the metrics endpoint
 mkdir -p traces && kubectl -n rahbar exec deploy/api -- tar c -C /data/traces . | tar x -C traces/
-python scripts/trace_metrics.py --source traces/ --last 24h --out eval/results/trace_summary.json
+python3 scripts/trace_metrics.py --source traces/ --last 24h --out eval/results/trace_summary.json
 curl -s localhost:18000/metrics | grep rahbar_trace
 # F3: candidate, gate, release, bad release, undo
 scripts/f3_release_demo.sh candidate-index && scripts/f3_release_demo.sh candidate-up && scripts/f3_release_demo.sh eval-candidate

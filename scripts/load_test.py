@@ -2,8 +2,13 @@
 (your golden yaml/jsonl), or one question per line.
     kubectl -n rahbar port-forward deploy/api 18000:8000 &
     python scripts/load_test.py --questions eval/golden.yaml --n 60 --c 4
-By default repeated questions can be served by the semantic cache; pass --bust to append a unique token to each
-question and measure the uncached path (do both and report both in F5)."""
+The semantic cache answers any question whose embedding is within cosine 0.95 of a cached one, so "--bust" (a
+suffix on the question) does NOT reliably bypass it. For the UNCACHED path, empty the cache first and send every
+question once (no repeats):
+    kubectl -n rahbar exec deploy/redis -- redis-cli FLUSHALL
+    python scripts/load_test.py --questions eval/golden.jsonl --n 33 --c 2
+For the CACHED path, run the same command again straight afterwards (every question is now a cache hit).
+Check the split in the trace summary: scripts/trace_metrics.py prints the cache hit rate."""
 import argparse
 import itertools
 import json
@@ -27,7 +32,7 @@ def main():
     ap.add_argument("--questions", default="eval/golden.yaml")
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--c", type=int, default=4)
-    ap.add_argument("--bust", action="store_true", help="append a unique token to every question (defeats the cache)")
+    ap.add_argument("--bust", action="store_true", help="append a token to every question (does NOT reliably defeat the semantic cache; see the docstring)")
     a = ap.parse_args()
     pool = itertools.cycle(load_questions(a.questions))
     lock, lat, errs, left = threading.Lock(), [], [0], [a.n]
@@ -45,7 +50,7 @@ def main():
             req = urllib.request.Request(a.url, json.dumps({"question": q}).encode(), {"Content-Type": "application/json"})
             t = time.perf_counter()
             try:
-                urllib.request.urlopen(req, timeout=180).read()
+                urllib.request.urlopen(req, timeout=900).read()
                 with lock:
                     lat.append((time.perf_counter() - t) * 1000)
             except Exception:
