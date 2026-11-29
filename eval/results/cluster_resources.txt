@@ -1,0 +1,20 @@
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api     3/3     3            3           37h
+deployment.apps/redis   1/1     1            1           37h
+deployment.apps/ui      2/2     2            2           37h
+
+NAME             TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/api      ClusterIP   10.102.78.65     <none>        8000/TCP   37h
+service/chroma   ClusterIP   10.98.41.148     <none>        8000/TCP   37h
+service/redis    ClusterIP   10.101.197.166   <none>        6379/TCP   37h
+service/ui       ClusterIP   10.111.111.34    <none>        80/TCP     37h
+
+NAME                                      REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: 8%/70%   3         8         3          37h
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/corpus          Bound    pvc-4e09a061-3103-469e-b5ba-09e1ab5a00e0   1Gi        RWO            standard       <unset>                 37h
+persistentvolumeclaim/data-chroma-0   Bound    pvc-3ab6b5e1-e28f-48f6-8bbc-f4fa77bdd39c   2Gi        RWO            standard       <unset>                 37h
+persistentvolumeclaim/ragops-state    Bound    pvc-f1959e63-1fe7-4318-b9f2-304ae7722eac   1Gi        RWO            standard       <unset>                 37h
+persistentvolumeclaim/redis-data      Bound    pvc-950e9de2-5f84-48eb-88ea-5d529df791b7   1Gi        RWO            standard       <unset>                 37h
+persistentvolumeclaim/traces          Bound    pvc-6784ed4b-84ab-4cf8-8860-c37ac5ba9717   1Gi        RWO            standard       <unset>                 37h

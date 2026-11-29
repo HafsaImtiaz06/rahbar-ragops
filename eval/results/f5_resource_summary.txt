@@ -1,0 +1,6 @@
+F5 resource summary generated from resources_load_20261129.csv
+api-5757d4f64f-rcvpq: samples=23, CPU avg=7.0m max=8.0m, memory avg=74.0Mi max=74.0Mi
+api-5757d4f64f-vpc29: samples=23, CPU avg=7.0m max=7.0m, memory avg=69.3Mi max=70.0Mi
+api-5757d4f64f-wh4bb: samples=23, CPU avg=7.7m max=8.0m, memory avg=71.0Mi max=71.0Mi
+chroma-0: samples=23, CPU avg=6.5m max=7.0m, memory avg=98.0Mi max=98.0Mi
+redis-655789f8d8-gdvnb: samples=23, CPU avg=17.9m max=21.0m, memory avg=7.0Mi max=7.0Mi

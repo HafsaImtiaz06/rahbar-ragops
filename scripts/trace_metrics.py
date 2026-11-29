@@ -77,8 +77,8 @@ def table(s):
          f"  Injection flagged   : {s['injection']['queries_flagged']} queries ({s['injection']['actions']} actions)",
          f"  Top-1 similarity    : min {t['min']}  p25 {t['p25']}  median {t['median']}  p75 {t['p75']}  max {t['max']}",
          "  Top-1 histogram     : " + "  ".join(f"{k}:{v}" for k, v in t["histogram"].items() if v), "",
-         f"  {'stage':<14}{'p50 ms':>10}{'p95 ms':>10}"]
-    o += [f"  {k:<14}{v['p50']:>10}{v['p95']:>10}" for k, v in s["latency_ms"].items()]
+         f"  {'stage':<14}{'p50 ms':>14}{'p95 ms':>14}"]
+    o += [f"  {k:<14}{v['p50']:>14,.1f}{v['p95']:>14,.1f}" for k, v in s["latency_ms"].items()]
     o += [""] + [f"  served by {k}: {v}" for k, v in s["served_by"].items()]
     return "\n".join(o)
 
@@ -86,11 +86,8 @@ def table(s):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", nargs="+", default=["traces"])
-    ap.add_argument("--last")
-    ap.add_argument("--since")
-    ap.add_argument("--until")
-    ap.add_argument("--out")
-    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--last"); ap.add_argument("--since"); ap.add_argument("--until")
+    ap.add_argument("--out"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     since = parse_ts(a.since) if a.since else None
     until = parse_ts(a.until) if a.until else None

@@ -4,21 +4,32 @@
     python scripts/load_test.py --questions eval/golden.yaml --n 60 --c 4
 By default repeated questions can be served by the semantic cache; pass --bust to append a unique token to each
 question and measure the uncached path (do both and report both in F5)."""
-import argparse
-import itertools
-import json
-import re
-import statistics
-import threading
-import time
-import urllib.request
+import argparse, itertools, json, re, statistics, threading, time, urllib.request
 
 
-def load_questions(path):
-    txt = open(path, encoding="utf-8").read()
-    qs = [m.group(1).strip().strip('"\'') for m in re.finditer(r'["\']?question["\']?\s*:\s*(.+)', txt)]
-    qs = [q.rstrip(",").strip('"\'') for q in qs]
-    return qs or [ln.strip() for ln in txt.splitlines() if ln.strip()]
+def load_questions(path, answerable_only=False):
+    """JSONL (one JSON object per line, field 'question'), YAML ('question: ...' lines) or one question per line."""
+    qs, plain = [], []
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("{"):
+            try:
+                d = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if answerable_only and d.get("must_abstain"):
+                continue
+            if d.get("question"):
+                qs.append(str(d["question"]).strip())
+            continue
+        m = re.match(r"^-?\s*question:\s*(.+)$", line)
+        if m:
+            qs.append(m.group(1).strip().strip("\"'"))
+        else:
+            plain.append(line)
+    return qs or plain
 
 
 def main():
@@ -27,9 +38,10 @@ def main():
     ap.add_argument("--questions", default="eval/golden.yaml")
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--c", type=int, default=4)
+    ap.add_argument("--answerable-only", action="store_true", help="skip golden questions marked must_abstain")
     ap.add_argument("--bust", action="store_true", help="append a unique token to every question (defeats the cache)")
     a = ap.parse_args()
-    pool = itertools.cycle(load_questions(a.questions))
+    pool = itertools.cycle(load_questions(a.questions, a.answerable_only))
     lock, lat, errs, left = threading.Lock(), [], [0], [a.n]
 
     def worker():
@@ -45,7 +57,7 @@ def main():
             req = urllib.request.Request(a.url, json.dumps({"question": q}).encode(), {"Content-Type": "application/json"})
             t = time.perf_counter()
             try:
-                urllib.request.urlopen(req, timeout=180).read()
+                urllib.request.urlopen(req, timeout=600).read()
                 with lock:
                     lat.append((time.perf_counter() - t) * 1000)
             except Exception:

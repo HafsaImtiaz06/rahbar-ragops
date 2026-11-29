@@ -30,9 +30,9 @@ ID=demo-1
 kubectl -n rahbar port-forward svc/api 18000:8000 &
 curl -s -X POST localhost:18000/api/ask -H 'Content-Type: application/json' -H "X-Request-ID: $ID" \
      -d '{"question": "What CGPA puts a student on academic warning?"}'
-kubectl -n rahbar logs -l app=api --tail=500 --max-log-requests=20 --prefix=false | python scripts/trace_tool.py "$ID" --source -
-python scripts/trace_tool.py "$ID" --source traces/            # same, from the copied trace files
-python scripts/trace_tool.py "$ID" --source traces/ --prompt-only
+kubectl -n rahbar logs -l app=api --tail=500 --max-log-requests=20 --prefix=false | python3 scripts/trace_tool.py "$ID" --source -
+python3 scripts/trace_tool.py "$ID" --source traces/            # same, from the copied trace files
+python3 scripts/trace_tool.py "$ID" --source traces/ --prompt-only
 ```
 The tool also re-hashes the prompt and reports a mismatch with `prompt_hash`.
 
@@ -41,7 +41,7 @@ The tool also re-hashes the prompt and reports a mismatch with `prompt_hash`.
 rate, p50/p95 latency per stage, injection actions flagged, and which collection/embed model/release served the queries.
 ```bash
 mkdir -p traces && kubectl -n rahbar exec deploy/api -- tar c -C /data/traces . | tar x -C traces/
-python scripts/trace_metrics.py --source traces/ --last 24h --out eval/results/trace_summary.json
+python3 scripts/trace_metrics.py --source traces/ --last 24h --out eval/results/trace_summary.json
 kubectl -n rahbar port-forward deploy/api 18000:8000 & curl -s localhost:18000/metrics | grep rahbar_trace   # F4
 ```
 The `/metrics` endpoint also carries `rahbar_trace_top1_similarity` (histogram) and `rahbar_trace_injection_flagged_total`.
@@ -64,9 +64,10 @@ Limits (state them in the report): it is a pattern list, so a paraphrased inject
 ## F5: resources
 ```bash
 kubectl -n rahbar port-forward deploy/api 18000:8000 &
-python scripts/load_test.py --questions eval/golden.yaml --n 60 --c 4            # cached path
-python scripts/load_test.py --questions eval/golden.yaml --n 60 --c 4 --bust     # uncached path (report both)
-scripts/measure_resources.sh '^api-|^chroma-|^redis-' 120 eval/results/resources_serving.csv   # in a second terminal during the load
+kubectl -n rahbar exec deploy/redis -- redis-cli FLUSHALL                             # empty the semantic cache
+python3 scripts/load_test.py --questions eval/golden.jsonl --n 33 --c 2    # UNCACHED: every question once (run the measurement below at the same time)
+python3 scripts/load_test.py --questions eval/golden.jsonl --n 33 --c 2    # CACHED: the same questions again, now cache hits
+scripts/measure_resources.sh '^api-|^chroma-|^redis-' 1200 eval/results/resources_load.csv   # second terminal, start first
 scripts/measure_resources.sh 'indexer' 300 eval/results/resources_indexer.csv                  # while make index runs
 scripts/measure_resources.sh '^eval-'  300 eval/results/resources_eval.csv                     # while make eval-job runs
 ```

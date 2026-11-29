@@ -1,0 +1,10 @@
+NAME                     READY   STATUS      RESTARTS      AGE   IP               NODE       NOMINATED NODE   READINESS GATES
+api-5757d4f64f-rcvpq     1/1     Running     1 (91m ago)   29h   10.244.120.113   minikube   <none>           <none>
+api-5757d4f64f-vpc29     1/1     Running     0             89m   10.244.120.116   minikube   <none>           <none>
+api-5757d4f64f-wh4bb     1/1     Running     0             89m   10.244.120.118   minikube   <none>           <none>
+chroma-0                 1/1     Running     2 (91m ago)   37h   10.244.120.106   minikube   <none>           <none>
+indexer-s5hrh            0/1     Completed   0             30h   <none>           minikube   <none>           <none>
+redis-655789f8d8-gdvnb   1/1     Running     2 (91m ago)   37h   10.244.120.108   minikube   <none>           <none>
+reindex-29932020-mrgf9   0/1     Completed   0             91m   10.244.120.102   minikube   <none>           <none>
+ui-5468c6b6f6-d929f      1/1     Running     3 (91m ago)   37h   10.244.120.103   minikube   <none>           <none>
+ui-5468c6b6f6-tvnnc      1/1     Running     3 (91m ago)   37h   10.244.120.111   minikube   <none>           <none>
