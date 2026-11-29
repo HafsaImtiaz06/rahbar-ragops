@@ -7,7 +7,7 @@ WORKDIR /site
 COPY index.html .
 RUN echo "$GIT_SHA" > version.txt
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 # The tag's Alpine packages lag behind security fixes (openssl, curl, expat, zlib...). Upgrade them at build
 # time as root, then return to the unprivileged user: the running container never has root.
 USER root
