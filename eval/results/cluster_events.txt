@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON      OBJECT                     MESSAGE
+48m         Warning   Unhealthy   pod/api-5757d4f64f-wh4bb   Readiness probe failed: Get "http://10.244.120.118:8000/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

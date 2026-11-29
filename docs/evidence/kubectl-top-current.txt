@@ -1,0 +1,8 @@
+NAME                     CPU(cores)   MEMORY(bytes)   
+api-5757d4f64f-rcvpq     7m           76Mi            
+api-5757d4f64f-vpc29     6m           69Mi            
+api-5757d4f64f-wh4bb     9m           72Mi            
+chroma-0                 7m           98Mi            
+redis-655789f8d8-gdvnb   20m          7Mi             
+ui-5468c6b6f6-d929f      1m           3Mi             
+ui-5468c6b6f6-tvnnc      1m           2Mi             

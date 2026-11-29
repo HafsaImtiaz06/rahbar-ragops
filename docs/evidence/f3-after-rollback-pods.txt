@@ -1,0 +1,4 @@
+NAME                   READY   STATUS    RESTARTS   AGE   IP               NODE       NOMINATED NODE   READINESS GATES
+api-6b44fd99f8-78hfr   1/1     Running   0          67s   10.244.120.121   minikube   <none>           <none>
+api-6b44fd99f8-dmrmj   1/1     Running   0          49s   10.244.120.122   minikube   <none>           <none>
+api-6b44fd99f8-h6qbq   1/1     Running   0          84s   10.244.120.120   minikube   <none>           <none>

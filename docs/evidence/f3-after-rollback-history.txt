@@ -1,0 +1,6 @@
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+2         BAD release: CHROMA_COLLECTION=cand RELEVANCE_FLOOR=0.0 TOP_K=1
+3         BAD release: CHROMA_COLLECTION=cand RELEVANCE_FLOOR=0.0 TOP_K=1
+4         <none>
+

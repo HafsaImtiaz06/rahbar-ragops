@@ -1,0 +1,19 @@
+hp_840_g@DESKTOP-C1DL1BF:/mnt/c/SEM 5/SCD/A-03/rahbar-ragops/repo$ mkdir -p eval/results/traces
+
+for POD in $(kubectl -n rahbar get pods -l app=api -o name); do
+  NAME=${POD#pod/}
+  mkdir -p "eval/results/traces/$NAME"
+  kubectl -n rahbar cp "$NAME:/data/traces/." "eval/results/traces/$NAME/" 2>/dev/null || true
+done
+
+find eval/results/traces -type f
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from member names
+tar: Removing leading `/' from member names
+eval/results/traces/api-5757d4f64f-rcvpq/traces-api-5757d4f64f-jsnrr.jsonl
+eval/results/traces/api-5757d4f64f-rcvpq/traces-api-5757d4f64f-rcvpq.jsonl
+eval/results/traces/api-5757d4f64f-vpc29/traces-api-5757d4f64f-jsnrr.jsonl
+eval/results/traces/api-5757d4f64f-vpc29/traces-api-5757d4f64f-rcvpq.jsonl
+eval/results/traces/api-5757d4f64f-wh4bb/traces-api-5757d4f64f-jsnrr.jsonl
+eval/results/traces/api-5757d4f64f-wh4bb/traces-api-5757d4f64f-rcvpq.jsonl
+hp_840_g@DESKTOP-C1DL1BF:/mnt/c/SEM 5/SCD/A-03/rahbar-ragops/repo$ 

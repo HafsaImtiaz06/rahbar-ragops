@@ -1,0 +1,4 @@
+NAME                   READY   STATUS    RESTARTS       AGE    IP               NODE       NOMINATED NODE   READINESS GATES
+api-5757d4f64f-rcvpq   1/1     Running   1 (175m ago)   31h    10.244.120.113   minikube   <none>           <none>
+api-5757d4f64f-vpc29   1/1     Running   0              173m   10.244.120.116   minikube   <none>           <none>
+api-5757d4f64f-wh4bb   1/1     Running   0              173m   10.244.120.118   minikube   <none>           <none>
